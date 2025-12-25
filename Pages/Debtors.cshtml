@@ -1,0 +1,34 @@
+@page
+@model SchoolApp.Pages.DebtorsModel
+@{
+    ViewData["Title"] = "Должники";
+}
+
+<h2>Должники</h2>
+
+@if (!Model.Debtors.Any())
+{
+    <p>Нет должников.</p>
+}
+else
+{
+    <table class="table table-striped table-bordered shadow-sm mt-3">
+        <thead class="table-secondary">
+            <tr>
+                <th>Студент</th>
+                <th>Предмет</th>
+                <th>Дата пропущенного контроля</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var debtor in Model.Debtors)
+            {
+                <tr>
+                    <td>@debtor.StudentName</td>
+                    <td>@debtor.SubjectName</td>
+                    <td>@debtor.SubjectLastControl.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,52 @@
+@page "{id:int}"
+@model SchoolApp.Pages.Grades.EditModel
+@{
+    ViewData["Title"] = "Редактировать оценку";
+}
+
+<div class="container my-5">
+    <h2>Редактировать оценку</h2>
+
+    <form method="post" class="row g-3">
+        <input type="hidden" asp-for="Grade.Id" />
+
+        <!-- Ученик -->
+        <div class="col-md-4">
+            <label class="form-label">Ученик</label>
+            <select asp-for="Grade.StudentId" class="form-select" required>
+                <option value="">-- Выберите ученика --</option>
+                @foreach (var s in Model.Students)
+                {
+                    <option value="@s.Id" selected="@(s.Id == Model.Grade.StudentId ? "selected" : "")">
+                        @s.Username (@s.Group?.Name)
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Предмет -->
+        <div class="col-md-4">
+            <label class="form-label">Предмет / Контрольная</label>
+            <select asp-for="Grade.PlannedSubjectId" class="form-select" required>
+                <option value="">-- Выберите предмет --</option>
+                @foreach (var ps in Model.PlannedSubjects)
+                {
+                    <option value="@ps.Id" selected="@(ps.Id == Model.Grade.PlannedSubjectId ? "selected" : "")">
+                        @ps.Subject.Name (@ps.Group?.Name) — @ps.LastControlDate.ToShortDateString()
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Оценка -->
+        <div class="col-md-2">
+            <label class="form-label">Оценка (100)</label>
+<input asp-for="Grade.Score100" type="number" class="form-control" min="0" max="100" step="1" required />
+        </div>
+
+        <!-- Кнопка -->
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Сохранить</button>
+        </div>
+    </form>
+</div>

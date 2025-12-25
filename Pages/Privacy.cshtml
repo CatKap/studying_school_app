@@ -1,0 +1,36 @@
+﻿@page
+@model PrivacyModel
+@{
+ViewData["Title"] = "Хэллоу!";
+}
+
+<div class="row justify-content-center my-5">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-secondary text-white">
+                <h2 class="mb-0 text-center">@ViewData["Title"]</h2>
+            </div>
+            <div class="card-body">
+                <p>
+                    Написано <strong>Дутовым Ильёй</strong> и <strong>Фурсовым Владимиром</strong>.
+                </p>
+                <p>
+                    Вы можете связаться с нами по электронной почте: 
+                    <a href="mailto:idutov@sfedu.ru" class="text-decoration-none">idutov@sfedu.ru</a>
+                    <a href="mailto:vfursov@sfedu.ru" class="text-decoration-none">vfursov@sfedu.ru</a>
+                </p>
+                <p>
+                    Подробнее о проекте можно прочитать на 
+                    <a href="https://github.com/your-repo" target="_blank" class="text-decoration-none">
+                        GitHub
+                    </a>.
+                </p>
+                <hr />
+                <p class="text-muted small">
+                    Эта политика конфиденциальности является частью учебного проекта SchoolApp.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
